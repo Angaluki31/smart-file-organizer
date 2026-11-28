@@ -1,9 +1,10 @@
+
 import argparse
 import logging
 import shutil
-from pathlib import Path 
+from pathlib import Path
 
-# File extensions and their categories       
+# File extensions and their categories
 FILE_CATEGORIES = {
     "Images": [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"],
     "Documents": [".pdf", ".doc", ".docx", ".txt", ".ppt", ".pptx", ".xlsx"],
@@ -29,25 +30,29 @@ def get_category(file_path):
 
     for category, extensions in FILE_CATEGORIES.items():
         if extension in extensions:
-            return category 
+            return category
+
     return "Others"
 
 def get_unique_destination(destination):
     """Avoid overwriting a file with the same name."""
 
     if not destination.exists():
-        return destination 
+        return destination
 
     counter = 1
 
     while True:
-        new_name = (f"{destination.stem}_{counter}"
-                    f"{destination.suffix}")
+        new_name = (
+            f"{destination.stem}_{counter}"
+            f"{destination.suffix}"
+        )
 
         new_destination = destination.with_name(new_name)
 
         if not new_destination.exists():
-            return new_destination 
+            return new_destination
+
         counter += 1
 
 def organize_files(source, apply_changes, recursive=False):
@@ -55,7 +60,7 @@ def organize_files(source, apply_changes, recursive=False):
 
     if not source.exists():
         print("Error: The folder does not exist.")
-        return 
+        return
 
     if not source.is_dir():
         print("Error: The selected path is not a folder.")
@@ -77,18 +82,20 @@ def organize_files(source, apply_changes, recursive=False):
     for file_path in files:
         category = get_category(file_path)
 
-        destination_folder = source / category 
+        destination_folder = source / category
         destination = destination_folder / file_path.name
 
         # Avoid organizing files already inside category folders
         if file_path.parent == destination_folder:
             skipped_count += 1
-            continue 
+            continue
 
         destination = get_unique_destination(destination)
 
-        print(f"{file_path.name} -> "
-              f"{category}/{destination.name}")
+        print(
+            f"{file_path.name} -> "
+            f"{category}/{destination.name}"
+        )
 
         if apply_changes:
             try:
@@ -103,8 +110,7 @@ def organize_files(source, apply_changes, recursive=False):
                 )
 
                 logging.info(
-                    "Moved %s to"
-
+                    "Moved %s to %s",
                     file_path,
                     destination
                 )
@@ -114,9 +120,12 @@ def organize_files(source, apply_changes, recursive=False):
             except OSError as error:
                 print(f"Could not move {file_path}: {error}")
 
-                logging.error("Failed to move %s: %s",
-                              file_path,
-                              error)
+                logging.error(
+                    "Failed to move %s: %s",
+                    file_path,
+                    error
+                )
+
     print("\nOrganization complete!")
 
     if apply_changes:
@@ -124,6 +133,7 @@ def organize_files(source, apply_changes, recursive=False):
     else:
         print("Preview mode: No files were moved.")
         print("Use --apply to organize the files.")
+
     print(f"Files skipped: {skipped_count}")
 
 def main():
@@ -139,6 +149,12 @@ def main():
     parser.add_argument(
         "--apply",
         action="store_true",
+        help="Actually move the files"
+    )
+
+    parser.add_argument(
+        "--recursive",
+        action="store_true",
         help="Include files inside subfolders"
     )
 
@@ -147,11 +163,12 @@ def main():
     setup_logging()
 
     source = Path(args.folder).expanduser()
+
     organize_files(
         source,
         args.apply,
         args.recursive
     )
 
-if __name__== "__main__":
+if __name__ == "__main__":
     main()

@@ -1,25 +1,41 @@
 # Smart File Organizer
 
-A command-line Python application that automatically organizes files into categorized folders based on their file extensions.
+A Python file management application that organizesfiles into categorized folders based on their extensions. The project includes both a command-line interface (CLI) and a graphical user interface (GUI) built with Tkinter.
 
 ## Features
 
-- Automatically categorizes files by extension
-- Creates destination folders when needed
+### Desktop GUI
+
+- Modern dark-themed interface
+- Folder selection using a file browser
+- Preview files before organizing 
+- Dashboard showing file statistics
+- Search and filter files
+- Progress bar during file organization
+- Confirmation before moving files
+- Duplicate filename protection
+
+### Command-Line Interface
+
+- Organize files using terminal commands
 - Preview mode before making changes
-- Optional file movement using the --apply argument
-- Recursive directory scanning
-- Prevents overwriting files with duplicate names
-- Logs file operations and errors
-- Supports custom folder paths
+- Option recursive file scanning
+- Logging of file operations
 
 ## Technologies Used
 
 - Python 
+- Tkinter
 - pathlib
 - shutil
 - argparse
 - logging
+
+## Requirements
+
+- Python 3.10 or newer recommended
+- Tkinter
+- Git
 
 ## Installation
 
@@ -40,27 +56,39 @@ cd smart-file-organizer
 
 - No external Python packages are required
 
-## Usage
+## Running the GUI 
 
-### Preview Mode
-
-- Preview how files will be organized without moving them:
+- Start the desktop application:
 
 ```bash
-python organizer.py "path/to/folder"
+python gui.py
 ```
 
-### Apply Changes
+### How to use the GUI
 
-- Move files into their categorized folders:
+1. Click `Choose Folder`.
+2. Select the folder you want to organize.
+3. Click `Preview Files`.
+4. Review the files and their categories.
+5. Use the search box to filter the preview.
+6. Click `Organize Files`.
+7. Confirm the operation.
+
+## Running the CLI
+
+Preview files without moving them:
+
+```bash
+python organizer.py "path/to/folder" 
+```
+
+Organize files:
 
 ```bash
 python organizer.py "path/to/folder" --apply
 ```
 
-### Recursive Organization
-
-- Include files inside subdirectories:
+Include files inside subdirectories:
 
 ```bash
 python organizer.py "path/to/folder" --recursive --apply
@@ -70,32 +98,37 @@ python organizer.py "path/to/folder" --recursive --apply
 
 | Category | Examples |
 |----------|----------|
-| Images   | JPG,PNG,GIF,WEBP |
-| Documents | PDF,DOCX,TXT,XLSX |
-| Videos | MP4,MKV,MOV |
-| Audio | MP3,WAV,FLAC |
-| Archives | ZIP,RAR,7Z |
-| Code | PY,JS,HTML,CSS |
+| Images   | JPG,PNG,GIF,WEBP,JPEG,BMP |
+| Documents | PDF,DOCX,TXT,XLSX,PPT,PPTX |
+| Videos | MP4,MKV,MOV,AVI |
+| Audio | MP3,WAV,FLAC,AAV |
+| Archives | ZIP,RAR,7Z,TAR,GZ |
+| Code | PY,JS,HTML,CSS,JAVA,C,CPP |
 | Others | Unrecognized extensions |
 
 ## Learning Objectives
 
 This project demonstrates practical Python programming concepts, including:
 
+- Object-oriented programming
+- GUI development with Tkinter
 - Functions and modular programming
 - Dictionaries and lists
-- File and directory handling
+- File and directory management
 - Command-line argument parsing
 - Exception handling
 - Logging
+- Event-driven programming
 - Working with the filesystem
 
 ## Future Improvements
 
-- Add a graphical user interface
+- Add undo functionality
 - Support custom file categories
 - Add a configuration file
-- Allow users to undo file movements
+- Export organization reports
+- Add drag-and-drop support
+- Improve the GUI with additional themes 
 - Generate an organization summary report
 
 ## Author
